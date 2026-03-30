@@ -16,6 +16,36 @@ const RESPONSE_OPTIONS = [
 ];
 const ESCALATION_OPTIONS = ["tier2", "tier3"];
 
+function Cube() {
+    return (
+        <svg className="svg-cube" width="220" height="220" viewBox="0 0 100 100">
+            <polygon points="50,5 95,28 50,50 5,28" fill="#6b8fff" />
+            <polygon points="5,28 50,50 50,95 5,72" fill="#3a50d9" />
+            <polygon points="95,28 50,50 50,95 95,72" fill="#2a3fc0" />
+        </svg>
+    );
+}
+
+function Capsule() {
+    return (
+        <svg className="svg-capsule" width="130" height="130" viewBox="0 0 60 96">
+            <rect x="10" y="10" width="40" height="76" rx="20" ry="20" fill="#1a1a1a" />
+        </svg>
+    );
+}
+
+function Flower() {
+    return (
+        <svg className="svg-flower" width="120" height="120" viewBox="0 0 80 80">
+            <ellipse cx="40" cy="22" rx="12" ry="18" fill="#c0c8d8" opacity="0.8" />
+            <ellipse cx="58" cy="40" rx="18" ry="12" fill="#c0c8d8" opacity="0.8" />
+            <ellipse cx="40" cy="58" rx="12" ry="18" fill="#c0c8d8" opacity="0.8" />
+            <ellipse cx="22" cy="40" rx="18" ry="12" fill="#c0c8d8" opacity="0.8" />
+            <circle cx="40" cy="40" r="10" fill="#b0b8cc" />
+        </svg>
+    );
+}
+
 const api = {
   async get(path) {
     const response = await fetch(path);
@@ -164,32 +194,52 @@ function App() {
 
   if (!auth) {
     return (
-      <main className="login-shell">
-        <section className="login-card">
-          <p className="eyebrow">QuickKart Support AI</p>
-          <h1>Operations Center Login</h1>
-          <p className="subtitle">Simulate real customer-support handling with OpenEnv step/reset/state loops.</p>
-          <form onSubmit={handleLogin} className="login-form">
-            <label>
-              Email
-              <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="example@gmail.com" />
-            </label>
-            <label>
-              Password
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="1234"
-              />
-            </label>
-            <button className="btn primary" type="submit" disabled={busy}>
-              {busy ? "Signing in..." : "Login"}
-            </button>
-          </form>
-          {authError && <p className="error-text">{authError}</p>}
-        </section>
-      </main>
+        <div className="wrapper">
+
+            {/* Floating Shapes */}
+            <div className="shape-cube"><Cube /></div>
+            <div className="shape-capsule"><Capsule /></div>
+            <div className="shape-flower"><Flower /></div>
+
+            {/* Glass Card */}
+            <div className="card">
+                <div className="card-grid">
+
+                    {/* Left part */}
+                    <div>
+                        <h1 className="title">Log In</h1>
+                        <p className="subtitle">Welcome back! Please enter your details.</p>
+                        <form className="fields" onSubmit={handleLogin}>
+                            <input className="input-field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email Address" required />
+                            <input className="input-field" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
+                            <a href="#" className="forgot">Forgot password?</a>
+                            {authError && <p style={{ color: 'red', fontSize: '13px', margin: '0' }}>{authError}</p>}
+                            <button className="btn-primary" type="submit" disabled={busy} style={{marginTop: '-6px'}}>
+                                {busy ? "Submitting..." : "Submit"}
+                            </button>
+                        </form>
+                    </div>
+
+                    {/* Right part */}
+                    <div className="right-col">
+                        <p className="login-text">
+                            Don't have an account? <a href="#">Sign Up</a>
+                        </p>
+                        <p className="or-text">Or</p>
+                        <button className="btn-social" type="button">
+                            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+                            Continue with Google
+                        </button>
+                        <button className="btn-social" type="button">
+                            <svg width="20" height="20" fill="#1877F2" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            Continue with Facebook
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
     );
   }
 
